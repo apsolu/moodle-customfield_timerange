@@ -303,9 +303,10 @@ class data_controller extends \core_customfield\data_controller {
             return 1;
         }
 
-        return strcoll(
-            $value1['start']['hour'] . $value1['start']['minute'],
-            $value2['start']['hour'] . $value2['start']['minute']
-        );
+        if ($value1['start']['hour'] . $value1['start']['minute'] < $value2['start']['hour'] . $value2['start']['minute']) {
+            return -1;
+        }
+
+        return 1;
     }
 }
