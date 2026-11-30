@@ -303,7 +303,11 @@ class data_controller extends \core_customfield\data_controller {
             return 1;
         }
 
-        if ($value1['start']['hour'] . $value1['start']['minute'] < $value2['start']['hour'] . $value2['start']['minute']) {
+        // Formatte les minutes sur 2 chiffres pour ne pas comparer 150 (15h00) et 930 (9h30), mais 1500 et 930.
+        $time1 = sprintf('%s%02d', $value1['start']['hour'], $value1['start']['minute']);
+        $time2 = sprintf('%s%02d', $value2['start']['hour'], $value2['start']['minute']);
+
+        if ($time1 < $time2) {
             return -1;
         }
 
