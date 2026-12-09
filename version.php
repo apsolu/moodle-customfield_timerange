@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'customfield_timerange';
 
 // The current plugin version (Date: YYYYMMDDXX).
-$plugin->version   = 2026111600;
+$plugin->version   = 2026120900;
 
 // Requires Moodle 5.2.0.
 $plugin->requires  = 2026042000;
