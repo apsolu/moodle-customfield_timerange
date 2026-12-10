@@ -224,7 +224,7 @@ class data_controller extends \core_customfield\data_controller {
         }
 
         $data = json_decode($value, $associative = true);
-        if (isset($data->main, $data->additional) === false) {
+        if (isset($data['start']['hour'], $data['start']['minute'], $data['end']['hour'], $data['end']['minute']) === false) {
             $data = json_decode($this->get_default_value(), $associative = true);
         }
 
